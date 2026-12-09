@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Disease Detection System</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="background">
+
+<div class="container">
+
+    <div class="header">
+
+        <h1>
+            <i class="fa-solid fa-seedling"></i>
+            Crop Disease Detection System
+            <i class="fa-solid fa-seedling"></i>
+        </h1>
+
+        <p>
+            Upload a leaf image and detect crop diseases instantly.
+        </p>
+
+    </div>
+
+    <form action="/predict" method="POST" enctype="multipart/form-data">
+
+        <div class="upload-box">
+
+            <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+
+            <h2>Choose a Leaf Image</h2>
+
+            <p>PNG, JPG, JPEG Supported</p>
+
+            <input
+                type="file"
+                name="image"
+                accept="image/*"
+                required>
+
+        </div>
+
+        <button type="submit">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            Predict Disease
+
+        </button>
+
+    </form>
+
+    {% if prediction %}
+
+    <div class="cards">
+
+        <div class="card">
+
+            <h2>
+
+                <i class="fa-solid fa-image"></i>
+
+                Uploaded Image
+
+            </h2>
+
+            <img
+                src="{{ image }}"
+                alt="Uploaded Leaf">
+
+        </div>
+
+        <div class="card">
+
+            <h2>
+
+                <i class="fa-solid fa-virus"></i>
+
+                Prediction Result
+
+            </h2>
+
+            <h3>
+
+                {{ prediction }}
+
+            </h3>
+
+            <div class="info">
+
+                <h4>
+
+                    <i class="fa-solid fa-book"></i>
+
+                    Description
+
+                </h4>
+
+                <p>
+
+                    {{ description }}
+
+                </p>
+
+            </div>
+
+            <div class="info">
+
+                <h4>
+
+                    <i class="fa-solid fa-briefcase-medical"></i>
+
+                    Treatment
+
+                </h4>
+
+                <p>
+
+                    {{ treatment }}
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+    <footer>
+
+        🌱 Stay Healthy • Grow Healthy • Smart Agriculture
+
+        <br><br>
+
+        Crop Disease Detection System © 2026
+
+    </footer>
+
+</div>
+
+</div>
+
+</body>
+
+</html>
